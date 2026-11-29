@@ -1,10 +1,9 @@
 .feed-screen {
     position: relative;
-    width: min(100%, 390px);
+    width: 100%;
     margin: 0 auto;
     color: #fff;
     font-family: "Poppins", "Segoe UI", Arial, sans-serif;
-    box-shadow: 0 20px 60px rgb(0 0 0 / 25%);
 }
 
 .feed-screen .feed-status {

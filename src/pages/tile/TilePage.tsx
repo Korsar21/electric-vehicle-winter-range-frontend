@@ -22,7 +22,7 @@ export default function TilePage() {
 
       <LoadStatus /><Form className="filter-panel p-3 mb-4" onSubmit={e => { e.preventDefault(); dispatch(getElectricCarLoads()); }}>
         <Row className="g-3">
-          <Col xs={12} md={4}>
+          <Col xs={12}>
             <Form.Label htmlFor="load-search">
               Поиск по названию
             </Form.Label>
@@ -30,7 +30,7 @@ export default function TilePage() {
             <Form.Control id="load-search" type="text" placeholder="Например, обогреватель" value={search} onChange={(event) => dispatch(setFilters({ search: event.target.value }))}/>
           </Col>
 
-          <Col xs={12} md={4}>
+          <Col xs={12}>
             <Form.Label htmlFor="load-category">
               Категория
             </Form.Label>
@@ -44,7 +44,7 @@ export default function TilePage() {
             </Form.Select>
           </Col>
 
-          <Col xs={12} md={4}>
+          <Col xs={12}>
             <Form.Label htmlFor="load-max-power">
               Максимальная мощность, Вт
             </Form.Label>
@@ -53,7 +53,7 @@ export default function TilePage() {
           </Col>
         </Row>
 
-        <div className="d-flex align-items-center justify-content-between flex-wrap gap-2 mt-3">
+        <div className="filter-actions">
           <span>
             Найдено нагрузок: <strong>{filteredLoads.length}</strong>
           </span>
@@ -65,8 +65,8 @@ export default function TilePage() {
         </div>
       </Form>
 
-      {filteredLoads.length > 0 ? (<Row className="g-4">
-          {filteredLoads.map((load) => (<Col key={load.id} xs={12} md={6} lg={4}>
+      {filteredLoads.length > 0 ? (<Row className="g-4 tile-grid">
+          {filteredLoads.map((load) => (<Col key={load.id} xs={12}>
               <LoadCard load={load}/><Link to={`/?id=${load.id}`} className="btn btn-link">Открыть в ленте</Link>
             </Col>))}
         </Row>) : (<p className="text-secondary">

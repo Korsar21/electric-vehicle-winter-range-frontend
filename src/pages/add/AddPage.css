@@ -1,0 +1,75 @@
+.add-page h2 {
+    font-size: 1.35rem;
+    line-height: 1.3;
+}
+
+.add-page .add-step {
+    margin: 18px 0 6px;
+    color: #5f49f3;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+.add-page .add-draft-name {
+    margin: 16px 0 8px;
+    font-size: 1.15rem;
+    overflow-wrap: anywhere;
+}
+
+.add-page fieldset { min-width: 0; }
+.add-page .form-label { font-weight: 600; }
+
+.add-page .add-image-preview,
+.add-page .add-video-preview {
+    display: block;
+    width: 100%;
+    margin-top: 10px;
+    border-radius: 12px;
+    background: #0a0a0b;
+    object-fit: contain;
+}
+
+.add-page .add-image-preview { max-height: 220px; }
+.add-page .add-video-preview { height: 260px; }
+
+.add-page .add-preview-empty {
+    display: grid;
+    min-height: 96px;
+    margin-top: 10px;
+    padding: 16px;
+    place-items: center;
+    border: 1px dashed #b9c4d5;
+    border-radius: 12px;
+    color: #6c757d;
+    background: #edf1f7;
+    text-align: center;
+    font-size: 0.85rem;
+}
+
+.add-page .add-saved-media {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin: 16px 0;
+}
+
+.add-page .add-saved-media figure { min-width: 0; margin: 0; }
+
+.add-page .add-saved-media img,
+.add-page .add-saved-media video {
+    display: block;
+    width: 100%;
+    height: 180px;
+    border-radius: 12px;
+    background: #0a0a0b;
+    object-fit: contain;
+}
+
+.add-page .add-saved-media figcaption {
+    margin-top: 6px;
+    color: #6c757d;
+    font-size: 0.75rem;
+    overflow-wrap: anywhere;
+}

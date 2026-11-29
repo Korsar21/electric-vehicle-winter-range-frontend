@@ -2,7 +2,7 @@
    Scope all rules to the feed so the shared tile cards and navbar keep their styles. */
 .feed-screen .feed-page {
     position: relative;
-    height: min(772px, calc(100svh - 76px));
+    height: min(820px, calc(100svh - var(--app-nav-height) - env(safe-area-inset-bottom)));
     min-height: 460px;
     overflow: hidden;
     isolation: isolate;
