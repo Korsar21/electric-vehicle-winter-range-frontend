@@ -64,7 +64,8 @@ export default function FeedVideoCard({ load, onRestart, onNext }: FeedVideoCard
             <img className="feed-thumbnail" src={imageSrc} alt={load.name}
                 onError={event => {
                     const image = event.currentTarget;
-                    if (image.getAttribute('src') !== '/default.jpg') image.src = '/default.jpg';
+                    const fallback = mediaUrl(null, '/default.jpg');
+                    if (image.getAttribute('src') !== fallback) image.src = fallback;
                 }} />
 
             <div className="feed-like">

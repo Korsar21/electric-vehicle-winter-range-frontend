@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1150" viewBox="0 0 1600 1150"><defs><marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto-start-reverse"><path d="M0 0L10 4L0 8" fill="none" stroke="#52647d"/></marker></defs><rect width="1600" height="1150" fill="#f2f5fa"/><style>text{font-family:Segoe UI,Arial,sans-serif;fill:#16243b;font-size:19px}.title{font-size:30px;font-weight:700}.node{fill:#fff;stroke:#9cacc1;stroke-width:2}.component{fill:#eaf1ff;stroke:#b0c5ea}.label{font-size:17px;fill:#40546f}.head{font-size:22px;font-weight:600}.arrow{fill:none;stroke:#52647d;stroke-width:2;marker-end:url(#a)}</style>
+<text x="42" y="52" class="title">ЛР7 · Deployment: Pages/PWA и локальная сеть</text>
+<text x="42" y="85" class="label">Обязательная часть · Wi-Fi 192.168.0.0/24 · IP могут изменяться при DHCP</text>
+<rect x="40" y="140" width="445" height="290" rx="12" class="node"/>
+<text x="60" y="175" class="head">«device» iPhone 14 Pro</text>
+<text x="60" y="212" class="">192.168.0.117 · iOS / Safari</text>
+<text x="60" y="241" class="">Web UI / установленная PWA</text>
+<text x="60" y="270" class="">React + Redux Toolkit + Axios</text>
+<text x="60" y="299" class="">manifest + Service Worker + Cache</text>
+<text x="60" y="328" class="">Pages: mock из bundle</text>
+<text x="60" y="357" class="">LAN: реальные данные API</text>
+<rect x="1020" y="140" width="535" height="210" rx="12" class="node"/>
+<text x="1040" y="175" class="head">«execution environment» GitHub Pages</text>
+<text x="1040" y="212" class="">korsar21.github.io · HTTPS :443</text>
+<text x="1040" y="241" class="">/electric-vehicle-winter-range-frontend/</text>
+<text x="1040" y="270" class="">Статика из ветки gh-pages: HTML / JS / CSS</text>
+<text x="1040" y="299" class="">Mock + default.jpg / default.mp4 + иконки</text>
+<path d="M485 245 H1020" class="arrow"/>
+<text x="590" y="230" class="label">HTTPS · GET статического bundle</text>
+<text x="575" y="282" class="label">В Pages backend не используется</text>
+<rect x="40" y="490" width="1515" height="590" rx="16" fill="#e6edf7" stroke="#8a9db7" stroke-width="2"/>
+<text x="62" y="526" class="head">«device» Ноутбук DESKTOP-2KAS4I9 · Windows · Wi-Fi 192.168.0.114</text>
+<rect x="65" y="565" width="445" height="240" rx="12" class="node"/>
+<text x="85" y="600" class="head">«Node.js» HTTPS reverse proxy</text>
+<text x="85" y="637" class="">0.0.0.0:3443 · TLS: учебный CA</text>
+<text x="85" y="666" class="">Статика dist: React / Redux / Axios</text>
+<text x="85" y="695" class="">/api/* → Go API (JSON, multipart, JWT)</text>
+<text x="85" y="724" class="">/s3/* → MinIO (изображения / видео)</text>
+<text x="85" y="753" class="">/api-static/* → Go /static/*</text>
+<path d="M250 430 V565" class="arrow"/>
+<text x="267" y="464" class="label">HTTPS :3443 · LAN</text>
+<rect x="625" y="565" width="405" height="240" rx="12" class="node"/>
+<text x="645" y="600" class="head">«Go» Web service ЛР4</text>
+<text x="645" y="637" class="">http://[::1]:8080</text>
+<text x="645" y="666" class="">REST API /api/* · JWT</text>
+<text x="645" y="695" class="">Draft POST → публикация PUT</text>
+<text x="645" y="724" class="">Лайки / фильтры / soft delete</text>
+<text x="645" y="753" class="">Repository → PostgreSQL / Redis</text>
+<path d="M510 650 H625" class="arrow"/>
+<text x="523" y="636" class="label">HTTP</text>
+<rect x="1090" y="565" width="435" height="240" rx="12" class="node"/>
+<text x="1110" y="600" class="head">«Docker» MinIO</text>
+<text x="1110" y="637" class="">S3 HTTP 127.0.0.1:9000</text>
+<text x="1110" y="666" class="">Bucket: ev-winter-assets</text>
+<text x="1110" y="695" class="">Изображения и видео карточек</text>
+<text x="1110" y="724" class="">Консоль администратора :9001</text>
+<text x="1110" y="753" class="">Persistent volume</text>
+<path d="M287 805 V845 H1310 V805" class="arrow"/>
+<text x="560" y="834" class="label">HTTP S3 · GET / Range + upload через API</text>
+<path d="M1030 730 H1090" class="arrow"/>
+<text x="1034" y="715" class="label">S3</text>
+<rect x="625" y="910" width="405" height="135" rx="12" class="node"/>
+<text x="645" y="945" class="head">«Docker» PostgreSQL</text>
+<text x="645" y="982" class="">host :5434 → container :5432</text>
+<text x="645" y="1011" class="">Данные / пользователи / статусы</text>
+<rect x="1090" y="910" width="435" height="135" rx="12" class="node"/>
+<text x="1110" y="945" class="head">«Docker» Redis</text>
+<text x="1110" y="982" class="">host/container :6379</text>
+<text x="1110" y="1011" class="">Сессии / ключи аутентификации</text>
+<path d="M770 805 V910" class="arrow"/>
+<text x="785" y="885" class="label">PostgreSQL / TCP</text>
+<path d="M950 805 V865 H1210 V910" class="arrow"/>
+<text x="1070" y="890" class="label">RESP / TCP</text>
+<text x="44" y="1120" class="label">Телефон обращается только к HTTPS-прокси. API и хранилища не требуют прямого доступа с телефона.</text>
+</svg>

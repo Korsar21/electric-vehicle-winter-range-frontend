@@ -14,7 +14,7 @@ export default function LoadCard({ load }: LoadCardProps) {
     return (<Card className="load-card h-100 shadow-sm">
       <Card.Img variant="top" src={imageSrc} alt={load.name} className="load-card-image" onError={(event) => {
             event.currentTarget.onerror = null;
-            event.currentTarget.src = '/default.jpg';
+            event.currentTarget.src = mediaUrl(null, '/default.jpg');
         }}/>
 
       <Card.Body className="d-flex flex-column">

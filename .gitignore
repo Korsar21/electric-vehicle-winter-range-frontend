@@ -24,3 +24,9 @@ dist-ssr
 *.sw?
 
 .local/
+
+# LR7 deployment output and local certificates
+dist-pages/
+*.key
+*.pfx
+*.p12

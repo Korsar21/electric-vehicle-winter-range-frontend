@@ -4,6 +4,7 @@ import { useNavigate } from 'react-router-dom';
 import { useAppDispatch } from '../../app/store';
 import { signedIn, clearLoads } from '../../entities/electric-car-load/model/state';
 import { authApi, errorMessage, setApiToken } from '../../shared/api/client';
+import { isMockMode } from '../../shared/config/runtime';
 export default function AuthPage() {
     useEffect(() => { document.title = 'Аутентификация'; }, []);
     const dispatch = useAppDispatch();
@@ -12,6 +13,7 @@ export default function AuthPage() {
     const [password, setPassword] = useState('');
     const [busy, setBusy] = useState(false);
     const [error, setError] = useState('');
+    if (isMockMode) return <Container className="page-container py-4"><h1>Демонстрационная версия</h1><Alert variant="info">Здесь доступны просмотр и фильтрация сохранённых нагрузок. Вход и изменение данных доступны при подключении к локальному серверу.</Alert></Container>;
     return <Container className="page-container py-4"><h1>Аутентификация</h1><Form style={{ maxWidth: 480 }} onSubmit={async (e) => { e.preventDefault(); if (busy)
         return; setBusy(true); setError(''); try {
         const { data } = await authApi.post('/users/auth', { name, password });

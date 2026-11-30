@@ -20,7 +20,9 @@ body {
   background: #e8edf4;
 }
 
-#root {
+#root { min-height: 100dvh; }
+
+.app-shell {
   width: 100%;
   max-width: var(--app-width);
   min-height: 100vh;
@@ -30,6 +32,8 @@ body {
   background: #f5f7fa;
   box-shadow: 0 0 32px rgb(30 31 84 / 12%);
 }
+
+.app-shell--wide { --app-width: 1120px; }
 
 .page-container {
   width: 100%;
@@ -147,4 +151,29 @@ body {
   margin-bottom: 0 !important;
   transform: translateX(-50%);
   z-index: 1040;
+}
+
+/* LR7: 300 px minimum, 20 px gap; 1120 px shell limits the grid to 3 columns.
+   auto-fit uses actual content width, including browser scrollbar space.
+   min(100%, 300px) prevents overflow on exceptionally narrow screens. */
+.tile-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 20px;
+}
+.tile-item { display: flex; flex-direction: column; min-width: 0; }
+.tile-item > .load-card { flex: 1; }
+.tile-actions { display: flex; justify-content: space-between; gap: 8px; padding-top: 8px; }
+.tile-actions .btn { flex: 1; }
+.pwa-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 16px; }
+.pwa-actions:empty { display: none; }
+.pwa-ready { color: #146c43; font-size: 0.85rem; }
+.pwa-actions .alert { flex-basis: 100%; margin-bottom: 0; }
+@media (max-width: 600px) {
+  .tile-page { padding-left: 12px; padding-right: 12px; }
+}
+@media (min-width: 740px) {
+  .app-shell--wide h1 { font-size: 2rem; }
+  .app-shell--wide .filter-actions { display: flex; align-items: center; }
+  .app-shell--wide .filter-actions > span { margin-right: auto; }
 }

@@ -3,6 +3,7 @@ import axios from 'axios';
 import type { ElectricCarLoad } from './types';
 import { electricCarLoadsApi, errorMessage } from '../../../shared/api/client';
 import { mockLoads } from '../../../shared/data/mockLoads';
+import { isMockMode } from '../../../shared/config/runtime';
 export type Load = ElectricCarLoad & {
     is_creator?: number;
     is_liked?: number;
@@ -28,6 +29,7 @@ function isOffline(e: unknown) { return axios.isAxiosError(e) && (!e.response ||
 const api = electricCarLoadsApi.electricCarLoads;
 export const getElectricCarLoads = createAsyncThunk('electricCarLoads/getList', async (_, t) => {
     const { filters, auth } = t.getState() as State;
+    if (isMockMode) return { items: mockLoads.filter(x => x.name.toLowerCase().includes(filters.search.toLowerCase()) && (!filters.category || x.category === filters.category) && (!filters.maxPower || x.power_draw_w <= Number(filters.maxPower))), mock: true };
     try {
         const r = await api.getElectricCarLoads({ search: filters.search, category: filters.category, maxPowerW: filters.maxPower === '' ? undefined : Number(filters.maxPower) });
         return { items: r.data as Load[], mock: false };
@@ -42,6 +44,11 @@ export const getElectricCarLoadFeed = createAsyncThunk('electricCarLoads/getFeed
     id?: number;
     next?: boolean;
 }, t) => {
+    if (isMockMode) {
+        let index = query.id ? mockLoads.findIndex(x => x.id === query.id) : 0;
+        if (query.next) index++;
+        return { item: mockLoads[index] ? { ...mockLoads[index], has_next: index < mockLoads.length - 1 } : null, mock: true };
+    }
     try {
         return { item: (await api.getElectricCarLoadFeed(query)).data as Load, mock: false };
     }

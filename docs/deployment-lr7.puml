@@ -1,0 +1,50 @@
+@startuml
+left to right direction
+skinparam defaultFontName Segoe UI
+skinparam componentStyle rectangle
+node "iPhone 14 Pro\n192.168.0.117\nWi-Fi 192.168.0.0/24" as phone {
+  node "Safari / установленная PWA" as browser {
+    component "React интерфейс\nЛента / Плитка / Подробнее / Добавление" as ui
+    component "Redux Toolkit\nStore / reducer / dispatch / action\nФильтры" as redux
+    component "Axios + createAsyncThunk" as axios
+    artifact "Manifest + Service Worker\nCache Storage: bundle + default media" as pwa
+  }
+}
+cloud "GitHub Pages\nkorsar21.github.io:443" as pages {
+  artifact "gh-pages: статический bundle\nindex.html + JS + CSS + иконки\nHashRouter / mock / local media" as bundle
+}
+node "DESKTOP-2KAS4I9\n192.168.0.114\nWi-Fi 192.168.0.0/24" as laptop {
+  node "Node.js HTTPS reverse proxy\n0.0.0.0:3443\nУчебный CA + server certificate" as proxy {
+    artifact "dist: React API-сборка\nBrowserRouter + PWA" as static
+    component "/api/ → HTTP [::1]:8080/api/\n/s3 → HTTP 127.0.0.1:9000/\n/api-static → HTTP [::1]:8080/static/" as routes
+  }
+  node "Go / Gin веб-сервис\n[::1]:8080" as backend {
+    component "REST API ЛР4\nJWT auth / loads / draft\nPOST / PUT / DELETE / like" as api
+    component "GORM repository" as repository
+  }
+  node "Docker" {
+    database "PostgreSQL\nelectric_car_loads_postgres\nhost 5434 → container 5432" as postgres
+    database "Redis\nelectric_car_loads_redis\n6379 / JWT blacklist" as redis
+    storage "MinIO / S3\nminio_storage\n9000 API / 9001 console\nev-winter-assets" as minio
+  }
+}
+ui --> redux : actions / state
+redux --> axios : thunk
+phone --> pages : HTTPS 443\nGET статического bundle\nтолько mock, без backend
+phone --> proxy : HTTPS 3443\nGET статики, REST JSON, multipart\nAuthorization Bearer JWT
+routes --> api : HTTP [::1]:8080\n/api/electric-car-loads /api/users
+api --> repository
+repository --> postgres : PostgreSQL wire / TCP 5434
+api --> redis : RESP / TCP 6379
+api --> minio : HTTP S3 / TCP 9000\nсохранение и URL медиа
+routes --> minio : HTTP S3 / TCP 9000\nвыдача медиа через /s3
+note bottom of pages
+Pages не размещает backend.
+Публикацию gh-pages выполняет пользователь.
+end note
+note bottom of laptop
+Только обязательная ЛР7.
+Tauri и асинхронный сервис не добавлены.
+IP Wi-Fi может измениться: setup:lan перевыпускает leaf certificate.
+end note
+@enduml

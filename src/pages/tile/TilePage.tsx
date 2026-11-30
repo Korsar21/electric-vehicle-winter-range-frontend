@@ -5,6 +5,7 @@ import { getElectricCarLoads, setFilters, resetFilters as resetFiltersAction } f
 import LoadStatus from '../../widgets/load-card/LoadStatus';
 import { Link } from 'react-router-dom';
 import LoadCard from '../../widgets/load-card/LoadCard';
+import PwaInstall from '../../widgets/pwa-install/PwaInstall';
 export default function TilePage() {
     const dispatch = useAppDispatch();
     const { search, category, maxPower } = useAppSelector(s => s.filters);
@@ -13,16 +14,17 @@ export default function TilePage() {
     useEffect(() => { document.title = 'Плитка электрических нагрузок'; dispatch(getElectricCarLoads()); }, [dispatch, authenticated]);
     const categories = Array.from(new Set(['Отопление', 'Обзорность', 'Терморегулирование батареи', ...filteredLoads.map(x => x.category), category])).filter(Boolean);
     function resetFilters() { dispatch(resetFiltersAction()); dispatch(getElectricCarLoads()); }
-    return (<Container className="page-container py-4">
+    return (<Container className="page-container tile-page py-4">
       <h1>Плитка электрических нагрузок</h1>
 
       <p className="text-secondary">
         Просмотр и фильтрация систем электромобиля для зимней эксплуатации
       </p>
 
+      <PwaInstall />
       <LoadStatus /><Form className="filter-panel p-3 mb-4" onSubmit={e => { e.preventDefault(); dispatch(getElectricCarLoads()); }}>
         <Row className="g-3">
-          <Col xs={12}>
+          <Col xs={12} md={4}>
             <Form.Label htmlFor="load-search">
               Поиск по названию
             </Form.Label>
@@ -30,7 +32,7 @@ export default function TilePage() {
             <Form.Control id="load-search" type="text" placeholder="Например, обогреватель" value={search} onChange={(event) => dispatch(setFilters({ search: event.target.value }))}/>
           </Col>
 
-          <Col xs={12}>
+          <Col xs={12} md={4}>
             <Form.Label htmlFor="load-category">
               Категория
             </Form.Label>
@@ -44,7 +46,7 @@ export default function TilePage() {
             </Form.Select>
           </Col>
 
-          <Col xs={12}>
+          <Col xs={12} md={4}>
             <Form.Label htmlFor="load-max-power">
               Максимальная мощность, Вт
             </Form.Label>
@@ -65,11 +67,12 @@ export default function TilePage() {
         </div>
       </Form>
 
-      {filteredLoads.length > 0 ? (<Row className="g-4 tile-grid">
-          {filteredLoads.map((load) => (<Col key={load.id} xs={12}>
-              <LoadCard load={load}/><Link to={`/?id=${load.id}`} className="btn btn-link">Открыть в ленте</Link>
-            </Col>))}
-        </Row>) : (<p className="text-secondary">
+      {filteredLoads.length > 0 ? (<div className="tile-grid">
+          {filteredLoads.map((load) => (<article key={load.id} className="tile-item">
+              <LoadCard load={load}/>
+              <div className="tile-actions"><Link to={`/loads/${load.id}`} className="btn btn-primary">Подробнее</Link><Link to={`/?id=${load.id}`} className="btn btn-outline-secondary">В ленту</Link></div>
+            </article>))}
+        </div>) : (<p className="text-secondary">
           По заданным условиям нагрузки не найдены.
         </p>)}
     </Container>);

@@ -5,11 +5,19 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "tsc -b && vite build && node scripts/build-pwa.mjs",
     "lint": "eslint .",
     "preview": "vite preview",
     "generate-backend-types": "node scripts/generate-api.mjs",
-    "setup:https": "node scripts/setup-https.mjs"
+    "setup:https": "node scripts/setup-https.mjs",
+    "build:pages": "tsc -b && vite build --mode pages && node scripts/build-pwa.mjs --pages",
+    "predeploy": "npm run build:pages",
+    "deploy": "gh-pages -d dist-pages -b gh-pages --nojekyll",
+    "preview:pages": "vite preview --mode pages --outDir dist-pages --host localhost --port 4173",
+    "setup:lan": "node scripts/setup-lan-https.mjs",
+    "start:lan": "node scripts/https-proxy.mjs",
+    "cert:share": "node scripts/share-certificate.mjs",
+    "check:lab7": "node --test scripts/tests/*.test.mjs"
   },
   "dependencies": {
     "@reduxjs/toolkit": "^2.14.0",
@@ -31,7 +39,9 @@
     "eslint": "^10.13.0",
     "eslint-plugin-react-hooks": "^7.1.1",
     "eslint-plugin-react-refresh": "^0.5.7",
+    "gh-pages": "^6.3.0",
     "globals": "^17.13.0",
+    "node-forge": "^1.4.4",
     "swagger-typescript-api": "^13.14.0",
     "typescript": "~5.9.3",
     "typescript-eslint": "^8.72.0",
