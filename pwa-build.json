@@ -1,0 +1,5 @@
+{
+  "dataMode": "mock",
+  "base": "/electric-vehicle-winter-range-frontend/",
+  "router": "hash"
+}

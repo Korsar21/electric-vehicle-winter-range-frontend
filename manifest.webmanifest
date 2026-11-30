@@ -1,0 +1,33 @@
+{
+  "id": "/electric-vehicle-winter-range-frontend/",
+  "name": "Электрические нагрузки автомобиля",
+  "short_name": "Электронагрузки",
+  "description": "Электрические нагрузки электромобиля зимой: лента и фильтрация",
+  "lang": "ru",
+  "start_url": "/electric-vehicle-winter-range-frontend/#/tile",
+  "scope": "/electric-vehicle-winter-range-frontend/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f5f7fa",
+  "theme_color": "#1e1f54",
+  "icons": [
+    {
+      "src": "/electric-vehicle-winter-range-frontend/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/electric-vehicle-winter-range-frontend/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/electric-vehicle-winter-range-frontend/icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
